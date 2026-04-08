@@ -1,0 +1,54 @@
+{
+  "summary": "Full backend + frontend testing of Echo voice AI app. Backend 8/10 tests pass (chat returns 500 instead of 503 for invalid OpenAI key). All frontend screens and navigation flows working correctly.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "POST /api/chat",
+        "issue": "Returns HTTP 500 when OpenAI key is set but invalid (401 from OpenAI). Should return 503 or 401 with clear message. The exception handler catches all OpenAI errors and wraps in 500.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": [
+      {
+        "endpoint": "POST /api/text-to-speech",
+        "issue": "Returns 500 when both ElevenLabs and OpenAI keys are invalid. Expected behavior, but error message could be more user-friendly (current: raw OpenAI 401 error details exposed)."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": [
+      {
+        "component": "expo-av",
+        "issue": "expo-av is deprecated (SDK 54 warning). Should migrate to expo-audio and expo-video packages."
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_echo_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix /api/chat to return 503 (not 500) when OpenAI API key is invalid/expired - catch AuthenticationError and return proper 503/401 status",
+    "Replace expo-av with expo-audio/expo-video packages (deprecated in SDK 54)",
+    "User must provide valid OPENAI_API_KEY and ELEVENLABS_API_KEY for voice pipeline to work"
+  ],
+  "critical_code_review_comments": [
+    "server.py line 200-248: chat() catches all exceptions with generic 500. Should specifically catch openai.AuthenticationError and return 401/503",
+    "Backend keys_loaded returns true even when keys are invalid (only checks if set, not if valid)"
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_echo_api.py"
+  ],
+  "success_rate": {
+    "backend": "80% (8/10 tests pass - 2 fail due to chat returning 500 vs expected 503 for invalid OpenAI key)",
+    "frontend": "100% - all screens, navigation, buddy create flow, call screen, games, premium all working"
+  },
+  "seed_data_creation": "Created test buddy with user_id=TEST_pytest_user_echo_001 in MongoDB",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "App works well UI-wise. Voice pipeline is blocked by invalid API keys (OpenAI 401, ElevenLabs free tier blocked by proxy). Backend buddy CRUD is fully functional. Main issue is chat/TTS returning 500 instead of proper error codes when API keys are invalid.",
+  "rca_of_issue": "Chat returns 500: In server.py chat() route, the except block catches all exceptions including openai.AuthenticationError and raises HTTPException(500). Fix: add specific catch for AuthenticationError before generic except and raise HTTPException(401, 'Invalid OpenAI API key') or 503."
+}

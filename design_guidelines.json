@@ -1,0 +1,128 @@
+{
+  "theme": "light",
+  "archetype": "3 (Pastel & Soft) mixed with User Constraints (Teal/Blue)",
+  "emotional_tone": "Intimate, supportive, frictionless, and calm. Feels exactly like calling a trusted friend, avoiding standard 'chatbot' UI patterns completely.",
+  "colors": {
+    "background": {
+      "primary": "#FFFFFF",
+      "secondary": "#F8FAFC",
+      "overlay": "rgba(255, 255, 255, 0.8)"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#64748B",
+      "accent": "#0D9488",
+      "inverse": "#FFFFFF"
+    },
+    "brand": {
+      "primary": "#0D9488",
+      "secondary": "#38BDF8",
+      "gradient_start": "#0D9488",
+      "gradient_end": "#38BDF8",
+      "call_end": "#EF4444",
+      "button_dark": "#1E293B"
+    },
+    "ui": {
+      "border": "#E2E8F0",
+      "glass": "rgba(255, 255, 255, 0.7)"
+    }
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Nunito, System, sans-serif",
+      "body": "Nunito, System, sans-serif",
+      "weight_bold": "800",
+      "weight_medium": "600",
+      "weight_regular": "400"
+    },
+    "sizes": {
+      "h1": "text-4xl (36px)",
+      "h2": "text-3xl (30px)",
+      "h3": "text-2xl (24px)",
+      "body": "text-base (16px)",
+      "small": "text-sm (14px)"
+    },
+    "rules": [
+      "Headings should use tracking-tight (tight letter spacing).",
+      "Center-align text on the Call and Onboarding screens for focus.",
+      "Use massive, friendly typography for the 'buddy' greeting."
+    ]
+  },
+  "spacing": {
+    "container": "px-6 py-8",
+    "gap_small": "gap-4",
+    "gap_medium": "gap-8",
+    "gap_large": "gap-12"
+  },
+  "components": {
+    "buttons": {
+      "primary": "rounded-full bg-slate-900 text-white px-8 py-4 shadow-lg active:scale-95",
+      "secondary": "rounded-full bg-slate-100 text-slate-900 px-6 py-3 border border-slate-200",
+      "call_control": "rounded-full w-16 h-16 flex items-center justify-center",
+      "call_end": "bg-red-500 shadow-md active:scale-90",
+      "call_mute": "bg-slate-900 shadow-md active:scale-90"
+    },
+    "cards": {
+      "game_card": "bg-white border border-slate-200 rounded-3xl p-6 shadow-sm",
+      "mode_pill": "rounded-full px-5 py-2 border-2 border-slate-100 text-slate-500 active:bg-slate-50"
+    },
+    "waveform": {
+      "description": "Large circular element in the center of the Call Screen. Needs to pulse and breathe based on voice activity.",
+      "styles": "w-64 h-64 rounded-full bg-gradient-to-br from-teal-500 to-sky-400 shadow-[0_0_40px_rgba(13,148,136,0.3)]",
+      "animation": "Use react-native-reanimated for continuous scale (1 to 1.1) and opacity pulsing."
+    },
+    "navigation": {
+      "bottom_tab": "bg-white/90 border-t border-slate-100 py-4 px-6 absolute bottom-0 w-full flex-row justify-around items-center backdrop-blur-lg"
+    }
+  },
+  "layout_and_screens": {
+    "onboarding": {
+      "layout": "Flex-1, center content, white background",
+      "elements": "Large H1 'Hey, have we met before?', two massive soft rounded buttons for 'Yes' and 'No'."
+    },
+    "call_screen": {
+      "layout": "Flex-1, white background, vertical stack: Top (Language toggle + Mode selector) -> Center (Large animated Waveform) -> Bottom (Mute, End Call, Settings controls).",
+      "instructions": "This screen MUST look like a native iOS/Android phone call interface, NOT a chat UI. No text bubbles. Just the voice visualizer."
+    },
+    "games_screen": {
+      "layout": "Flex-1, safe area padded, scroll view.",
+      "elements": "Title 'Voice Games', 3 large bento-style cards for Word Guess, Riddle Game, Interactive Story. Each card has an icon, bold title, and soft background tint."
+    },
+    "premium_screen": {
+      "layout": "Flex-1, center content.",
+      "elements": "Premium features list, large CTA button. Soft gradient background."
+    }
+  },
+  "motion_and_interaction": {
+    "buttons": "All pressables must have a scale down effect (e.g. scale 0.95) on press.",
+    "waveform": "The core visual identity. Must have a smooth, organic breathing animation (Reanimated shared values).",
+    "screen_transitions": "Use soft fades or native stack sliding."
+  },
+  "accessibility_and_testing": {
+    "test_ids": "All interactive elements (buttons, toggles, cards) MUST include a testID attribute (since it's React Native, use testID instead of data-testid). Format: kebab-case, e.g., 'mute-button', 'end-call-button', 'game-riddle-card'.",
+    "contrast": "Text over white background must be Slate-900 or Slate-600 to pass APCA standards."
+  },
+  "media_and_icons": {
+    "icon_library": "lucide-react-native",
+    "icons_needed": [
+      "PhoneOff (End Call)",
+      "Mic / MicOff (Mute)",
+      "Settings (Settings)",
+      "Gamepad2 (Games)",
+      "Crown (Premium)",
+      "Phone (Call Tab)",
+      "Languages (Language Toggle)"
+    ],
+    "image_urls": {}
+  },
+  "instructions_to_main_agent": [
+    "Use standard React Native components (`View`, `Text`, `Pressable`, `StyleSheet` or NativeWind) to build the UI.",
+    "Do NOT use web-based Shadcn UI since this is an Expo mobile app.",
+    "Implement the waveform using `react-native-reanimated` with `LinearGradient` from `expo-linear-gradient`.",
+    "Build the navigation using `expo-router` bottom tabs.",
+    "Ensure the call screen does NOT have any text chat elements. It must strictly be voice/audio visualizer + controls.",
+    "For the buddy system, use simple AsyncStorage or SecureStore to save UUID and user state. Do not build a complex auth screen.",
+    "Ensure pure white (#FFFFFF) background across screens to maintain the clean, sterile but soft aesthetic requested.",
+    "Use testID prop instead of data-testid for React Native elements."
+  ]
+}
